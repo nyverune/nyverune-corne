@@ -95,7 +95,7 @@ def get_key_category(key_name: str) -> str:
         return "thumb_layer"
     if any(k in key_name for k in ("CTL", "SFT", "ALT", "GUI", "LCTL", "LSFT", "LALT", "LGUI", "RALT", "RSFT")):
         return "modifier"
-    if any(k in key_name for k in ("UP", "DOWN", "LEFT", "RGHT", "HOME", "END", "PGUP", "PGDN", "VIM_")):
+    if any(k in key_name for k in ("UP", "DOWN", "LEFT", "RGHT", "HOME", "END", "PGUP", "PGDN", "VIM_", "MS_")):
         return "nav"
     return "alpha"
 
@@ -125,12 +125,14 @@ def parse_key_labels(key_code: str) -> tuple[str, str]:
             "3": "NUM",
             "4": "VIM",
             "5": "CODE",
-            "6": "ADJ",
+            "6": "MOUSE",
+            "7": "ADJ",
             "_NAV": "NAV",
             "_SYM": "SYM",
             "_NUM": "NUM",
             "_VIM_NAV": "VIM",
             "_VIM_CODE": "CODE",
+            "_MOUSE": "MOUSE",
             "_ADJUST": "ADJ"
         }
         name = layer_names.get(layer_num, f"L{layer_num}")
@@ -149,6 +151,21 @@ def parse_key_labels(key_code: str) -> tuple[str, str]:
         "SPC": ("Space", "␣"),
         "ESC": ("Esc", ""),
         "DEL": ("Del", "⌦"),
+        "PSCR": ("PrtSc", "📷"),
+        "MS_LEFT": ("M Left", "←"),
+        "MS_DOWN": ("M Down", "↓"),
+        "MS_UP": ("M Up", "↑"),
+        "MS_RGHT": ("M Rght", "→"),
+        "MS_BTN1": ("Click", "LMB"),
+        "MS_BTN2": ("RClick", "RMB"),
+        "MS_BTN3": ("MClick", "MMB"),
+        "MS_WHLU": ("WhlUp", "⇞"),
+        "MS_WHLD": ("WhlDn", "⇟"),
+        "MS_WHLL": ("WhlL", "←"),
+        "MS_WHLR": ("WhlR", "→"),
+        "MS_ACL0": ("Slow", "Speed"),
+        "MS_ACL1": ("Med", "Speed"),
+        "MS_ACL2": ("Fast", "Speed"),
         "LSFT": ("Shift", "⇧"),
         "RSFT": ("Shift", "⇧"),
         "LGUI": ("Super", "◆"),
@@ -413,6 +430,24 @@ def main():
         out_dir.mkdir(parents=True, exist_ok=True)
 
         md_summary = [f"# {data.get('name', profile.capitalize())} — Visual Diagrams\n"]
+
+        triggers = data.get("layer_triggers", [])
+        if triggers:
+            md_summary.append("## Layer Activation Quick Reference\n")
+            md_summary.append("| Layer | Activation | Details |")
+            md_summary.append("|---|---|---|")
+            for t in triggers:
+                md_summary.append(f"| **{t['layer']}** | `{t['trigger']}` | {t['notes']} |")
+            md_summary.append("")
+
+        combos = data.get("combos", [])
+        if combos:
+            md_summary.append("## Combos (Chords)\n")
+            md_summary.append("| Keys | Output | Window | Notes |")
+            md_summary.append("|---|---|---|---|")
+            for c in combos:
+                md_summary.append(f"| `{c['keys']}` | `{c['output']}` | `{c['term_ms']} ms` | {c['notes']} |")
+            md_summary.append("")
 
         for layer in data.get("layers", []):
             layer_name = layer["name"].lower()

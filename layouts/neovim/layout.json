@@ -1,8 +1,101 @@
 {
   "profile": "neovim",
-  "name": "Neovim Profile",
-  "description": "Specialized layout optimized for Neovim modal editing, window navigation, buffer management and LSP integration while preserving Spanish QWERTY typing.",
+  "name": "Nyverune Corne Layout",
+  "description": "Single streamlined Latin American Spanish QWERTY layout optimized for Neovim modal editing, LSP, symbols via right-thumb chord, mouse keys, and RGB controls.",
   "keyboard": "Corne 3x6+3",
+  "layer_triggers": [
+    {
+      "layer": "BASE (L0)",
+      "trigger": "Default active layer",
+      "notes": "Left home outer = Tap Esc / Hold Left Ctrl (260ms). Right inner thumb = Tap Enter / Hold Right Ctrl (260ms). Right outer thumb = Left Alt."
+    },
+    {
+      "layer": "NUM (L3)",
+      "trigger": "Hold Left Center Thumb (LT1)",
+      "notes": "Left hand F1-F12 + Print Screen (NUM + C). Right hand Numpad 0-9 + operators. Left Alt stays transparent for Alt+F4 and Alt+1..9."
+    },
+    {
+      "layer": "VIM_NAV (L4)",
+      "trigger": "Hold Right Center Thumb (RT1)",
+      "notes": "HJKL arrows, Home/PgDn/PgUp/End, splits, buffers, Ctrl shortcuts, and Delete (Supr) on VIM_NAV + Bksp."
+    },
+    {
+      "layer": "VIM_CODE (L5)",
+      "trigger": "Hold VIM_NAV (RT1) + Super (LT0)",
+      "notes": "LSP shortcuts: gd (def), gr (refs), [d / ]d (diagnostics), K (hover), <spc>ca (code action), <spc>rn (rename)."
+    },
+    {
+      "layer": "MOUSE (L6)",
+      "trigger": "Hold VIM_NAV (RT1) + Left Shift (L20) (in either order)",
+      "notes": "HJKL moves mouse cursor, Y/U/I/O scrolls, F/Space left-clicks, D/Enter right-clicks, S middle-clicks, W/E/R sets speed (Slow/Med/Fast)."
+    },
+    {
+      "layer": "SYM (L2)",
+      "trigger": "Press VIM_NAV (RT1) + Left Alt (RT2) together with right thumb",
+      "notes": "80ms thumb-chord window (or hold VIM_NAV then press Alt). Full Latin American Spanish symbols including literal ~, `, ^ and '."
+    },
+    {
+      "layer": "ADJUST (L7)",
+      "trigger": "Hold NUM (LT1) + VIM_NAV (RT1) together",
+      "notes": "Tri-layer for Bootloader (QK_BOOT), EEPROM clear, RGB Matrix controls (effect, hue, sat, brightness), NKRO, media, and screen brightness."
+    }
+  ],
+  "combos": [
+    {
+      "keys": "Q + W",
+      "output": "Esc",
+      "term_ms": 35,
+      "notes": "Left-hand quick Escape"
+    },
+    {
+      "keys": "J + K",
+      "output": "Esc",
+      "term_ms": 35,
+      "notes": "Classic Vim right-hand Escape"
+    },
+    {
+      "keys": "X + C",
+      "output": "[",
+      "term_ms": 35,
+      "notes": "Left bracket (bottom-left outer pair)"
+    },
+    {
+      "keys": ", + .",
+      "output": "]",
+      "term_ms": 35,
+      "notes": "Right bracket (bottom-right outer pair, mirror of X + C)"
+    },
+    {
+      "keys": "C + V",
+      "output": "(",
+      "term_ms": 35,
+      "notes": "Left parenthesis (bottom-left inner pair)"
+    },
+    {
+      "keys": "M + ,",
+      "output": ")",
+      "term_ms": 35,
+      "notes": "Right parenthesis (bottom-right inner pair, mirror of C + V)"
+    },
+    {
+      "keys": "D + F",
+      "output": "{",
+      "term_ms": 35,
+      "notes": "Left curly brace (home-left)"
+    },
+    {
+      "keys": "H + J",
+      "output": "}",
+      "term_ms": 35,
+      "notes": "Right curly brace (home-right)"
+    },
+    {
+      "keys": "VIM_NAV + Left Alt",
+      "output": "MO(_SYM)",
+      "term_ms": 80,
+      "notes": "Right-thumb 2-key chord to hold Symbols layer without sending Alt"
+    }
+  ],
   "layers": [
     {
       "id": 0,
@@ -71,7 +164,7 @@
         "KC_PGUP",
         "KC_END",
         "VIM_SAVE",
-        "KC_BSPC",
+        "KC_DEL",
         "KC_ESC",
         "LCTL(KC_A)",
         "VIM_HSPLIT",
@@ -84,7 +177,7 @@
         "KC_RGHT",
         "KC_COLN",
         "KC_ENT",
-        "KC_LSFT",
+        "MO(6)",
         "LCTL(KC_Z)",
         "LCTL(KC_X)",
         "LCTL(KC_C)",
@@ -150,6 +243,56 @@
         "KC_TRNS",
         "KC_TRNS",
         "KC_TRNS",
+        "KC_TRNS",
+        "KC_TRNS"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "MOUSE",
+      "title": "Mouse Cursor, Clicks & Scroll",
+      "description": "Triggered by Vim Nav + Left Shift (in either order). HJKL moves cursor, Y/U/I/O scrolls, F/Space left-clicks and D/Enter right-clicks.",
+      "keys": [
+        "KC_TAB",
+        "KC_NO",
+        "MS_ACL0",
+        "MS_ACL1",
+        "MS_ACL2",
+        "KC_NO",
+        "MS_WHLL",
+        "MS_WHLD",
+        "MS_WHLU",
+        "MS_WHLR",
+        "KC_NO",
+        "KC_DEL",
+        "KC_ESC",
+        "KC_NO",
+        "MS_BTN3",
+        "MS_BTN2",
+        "MS_BTN1",
+        "KC_NO",
+        "MS_LEFT",
+        "MS_DOWN",
+        "MS_UP",
+        "MS_RGHT",
+        "KC_NO",
+        "MS_BTN1",
+        "KC_TRNS",
+        "KC_NO",
+        "KC_NO",
+        "KC_NO",
+        "KC_NO",
+        "KC_NO",
+        "KC_NO",
+        "KC_NO",
+        "KC_NO",
+        "KC_NO",
+        "KC_NO",
+        "KC_RSFT",
+        "KC_TRNS",
+        "KC_TRNS",
+        "MS_BTN1",
+        "MS_BTN2",
         "KC_TRNS",
         "KC_TRNS"
       ]
@@ -237,7 +380,7 @@
         "KC_LSFT",
         "KC_F11",
         "KC_F12",
-        "KC_NO",
+        "KC_PSCR",
         "KC_NO",
         "KC_NO",
         "ES_0",

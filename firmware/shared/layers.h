@@ -6,12 +6,12 @@
  */
 
 enum nyverune_layers {
-    _BASE = 0,    // Spanish QWERTY primary layer (shared across all profiles)
+    _BASE = 0,    // Spanish QWERTY primary layer
     _SYM,         // Programming and punctuation symbols adapted for Spanish keycodes
     _NUM,         // Numpad, operators and functional number rows
     _VIM_NAV,     // Specialized Neovim modal navigation, splits and buffers
     _VIM_CODE,    // Specialized Neovim LSP, code actions and editor triggers
-    _MEDIA,       // Audio, volume, brightness and OS controls
+    _MOUSE,       // Mouse cursor, clicks and scroll wheel (VIM_NAV + Left Shift)
     _ADJUST       // Hardware control, reset, bootloader and layer toggles
 };
 
@@ -21,5 +21,5 @@ enum nyverune_layers {
 #define LAYER_MASK_NUM      (1UL << _NUM)
 #define LAYER_MASK_VIM_NAV  (1UL << _VIM_NAV)
 #define LAYER_MASK_VIM_CODE (1UL << _VIM_CODE)
-#define LAYER_MASK_MEDIA    (1UL << _MEDIA)
+#define LAYER_MASK_MOUSE    (1UL << _MOUSE)
 #define LAYER_MASK_ADJUST   (1UL << _ADJUST)

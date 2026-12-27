@@ -20,7 +20,22 @@ def friendly_label(key_code: str) -> str:
         "TAB": "Tab (⇥)",
         "SPC": "Space (␣)",
         "ESC": "Escape (Esc)",
-        "DEL": "Delete (Del)",
+        "DEL": "Delete (Supr)",
+        "PSCR": "Print Screen (Screenshot)",
+        "MS_LEFT": "Mouse Cursor Left",
+        "MS_DOWN": "Mouse Cursor Down",
+        "MS_UP": "Mouse Cursor Up",
+        "MS_RGHT": "Mouse Cursor Right",
+        "MS_BTN1": "Mouse Left Click",
+        "MS_BTN2": "Mouse Right Click",
+        "MS_BTN3": "Mouse Middle Click",
+        "MS_WHLU": "Mouse Wheel Up",
+        "MS_WHLD": "Mouse Wheel Down",
+        "MS_WHLL": "Mouse Wheel Left",
+        "MS_WHLR": "Mouse Wheel Right",
+        "MS_ACL0": "Mouse Speed Slow (Precision)",
+        "MS_ACL1": "Mouse Speed Medium",
+        "MS_ACL2": "Mouse Speed Fast",
         "LSFT": "Left Shift",
         "RSFT": "Right Shift",
         "LGUI": "Super / Windows (◆)",
@@ -116,7 +131,7 @@ def friendly_label(key_code: str) -> str:
         return f"Tap: {inner} | Hold: Left Ctrl"
     if key_code.startswith("MO("):
         layer_num = key_code[3:-1]
-        layer_map = {"1": "Nav", "2": "Sym", "3": "Num", "4": "VimNav", "5": "VimCode", "6": "Adjust"}
+        layer_map = {"1": "Nav", "2": "Sym", "3": "Num", "4": "VimNav", "5": "VimCode", "6": "Mouse", "7": "Adjust"}
         return f"Momentary Layer {layer_map.get(layer_num, layer_num)}"
     if key_code.startswith("LCTL("):
         inner = key_code[5:-1].replace("KC_", "")
@@ -135,13 +150,43 @@ def generate_layout_doc(profile: str, data: dict) -> str:
         "",
         "## Architecture Overview",
         "",
-        "- **Base Typology:** Spanish QWERTY (native `Ñ`, accents and dead keys).",
+        "- **Base Typology:** Latin American Spanish QWERTY (native `Ñ`, accents, and literal `~`, `` ` ``, `^`).",
         "- **Physical Matrix:** Corne split (3x6+3, 42 keys total).",
-        f"- **Active Layers in this Profile:** {len(layers)} layers.",
+        f"- **Active Layers:** {len(layers)} layers (`BASE`, `VIM_NAV`, `VIM_CODE`, `MOUSE`, `SYM`, `NUM`, `ADJUST`).",
+        "- **OLED Display:** Left half shows `NYVERUNE`, active layer, live `WPM` counter, and speed bar (or live RGB hex code on `ADJUST`). Right half renders the custom Nyverune pixel-art logo.",
         "",
+    ]
+
+    triggers = data.get("layer_triggers", [])
+    if triggers:
+        lines.extend([
+            "## Layer Activation Guide",
+            "",
+            "| Layer | How to Activate | Details |",
+            "|---|---|---|",
+        ])
+        for t in triggers:
+            lines.append(f"| **{t['layer']}** | `{t['trigger']}` | {t['notes']} |")
+        lines.append("")
+
+    combos = data.get("combos", [])
+    if combos:
+        lines.extend([
+            "## Combos (Chords)",
+            "",
+            "Press both keys simultaneously within the combo window (`35 ms` for alpha pairs, `80 ms` for the right-thumb Symbols chord):",
+            "",
+            "| Keys | Output | Window | Purpose |",
+            "|---|---|---|---|",
+        ])
+        for c in combos:
+            lines.append(f"| `{c['keys']}` | `{c['output']}` | `{c['term_ms']} ms` | {c['notes']} |")
+        lines.append("")
+
+    lines.extend([
         "---",
         ""
-    ]
+    ])
 
     for layer in layers:
         lid = layer["id"]

@@ -8,6 +8,17 @@
 #define COMBO_COUNT 16
 #define TAPPING_TERM_PER_KEY
 
+// Smooth & responsive QMK Mouse Keys (VIM_NAV + Left Shift)
+#define MOUSEKEY_DELAY 10
+#define MOUSEKEY_INTERVAL 16
+#define MOUSEKEY_MOVE_DELTA 8
+#define MOUSEKEY_MAX_SPEED 6
+#define MOUSEKEY_TIME_TO_MAX 30
+#define MOUSEKEY_WHEEL_DELAY 10
+#define MOUSEKEY_WHEEL_INTERVAL 80
+#define MOUSEKEY_WHEEL_MAX_SPEED 8
+#define MOUSEKEY_WHEEL_TIME_TO_MAX 40
+
 // Nyverune Brand RGB defaults (Neon Violet: HSL 271°, 91%, 65% -> HSV: 192, 235, 180)
 #ifdef RGB_MATRIX_ENABLE
 #   define RGB_MATRIX_KEYPRESSES

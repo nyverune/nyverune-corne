@@ -123,17 +123,31 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     ),
 
     [_VIM_NAV] = LAYOUT_split_3x6_3(
-        KC_TAB,  VIM_BPREV,    LCTL(KC_U),  LCTL(KC_D),  VIM_BNEXT,   LCTL(KC_T),
-        KC_HOME, KC_PGDN,      KC_PGUP,     KC_END,      VIM_SAVE,    KC_BSPC,
+        KC_TAB,     VIM_BPREV,    LCTL(KC_U),  LCTL(KC_D),  VIM_BNEXT,   LCTL(KC_T),
+        KC_HOME,    KC_PGDN,      KC_PGUP,     KC_END,      VIM_SAVE,    KC_DEL,
 
-        KC_ESC,  LCTL(KC_A),   VIM_HSPLIT,  VIM_VSPLIT,  KC_NO,       LCTL(KC_W),
-        KC_LEFT, KC_DOWN,      KC_UP,       KC_RGHT,     ES_COLN,     KC_ENT,
+        KC_ESC,     LCTL(KC_A),   VIM_HSPLIT,  VIM_VSPLIT,  KC_NO,       LCTL(KC_W),
+        KC_LEFT,    KC_DOWN,      KC_UP,       KC_RGHT,     ES_COLN,     KC_ENT,
 
-        KC_LSFT, LCTL(KC_Z),   LCTL(KC_X),  LCTL(KC_C),  LCTL(KC_V),  LCTL(KC_Y),
-        LCTL(KC_O), LCTL(KC_I), KC_NO,      KC_NO,       VIM_QUIT,    KC_RSFT,
+        MO(_MOUSE), LCTL(KC_Z),   LCTL(KC_X),  LCTL(KC_C),  LCTL(KC_V),  LCTL(KC_Y),
+        LCTL(KC_O), LCTL(KC_I),   KC_NO,       KC_NO,       VIM_QUIT,    KC_RSFT,
 
         MO(_VIM_CODE), KC_TRNS, KC_TRNS,
         KC_TRNS,       KC_TRNS, MO(_SYM)
+    ),
+
+    [_MOUSE] = LAYOUT_split_3x6_3(
+        KC_TAB,  KC_NO,   MS_ACL0, MS_ACL1, MS_ACL2, KC_NO,
+        MS_WHLL, MS_WHLD, MS_WHLU, MS_WHLR, KC_NO,   KC_DEL,
+
+        KC_ESC,  KC_NO,   MS_BTN3, MS_BTN2, MS_BTN1, KC_NO,
+        MS_LEFT, MS_DOWN, MS_UP,   MS_RGHT, KC_NO,   MS_BTN1,
+
+        KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,
+        KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_RSFT,
+
+        KC_TRNS, KC_TRNS, MS_BTN1,
+        MS_BTN2, KC_TRNS, KC_TRNS
     ),
 
     [_VIM_CODE] = LAYOUT_split_3x6_3(
@@ -171,8 +185,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         KC_ESC,  KC_F6,  KC_F7,  KC_F8,  KC_F9,  KC_F10,
         ES_ASTR, ES_4,   ES_5,   ES_6,   ES_PLUS, KC_ENT,
 
-        KC_LSFT, KC_F11, KC_F12, KC_NO,  KC_NO,  KC_NO,
-        ES_0,    ES_1,   ES_2,   ES_3,   ES_DOT,  KC_RSFT,
+        KC_LSFT, KC_F11, KC_F12, KC_PSCR, KC_NO,  KC_NO,
+        ES_0,    ES_1,   ES_2,   ES_3,    ES_DOT, KC_RSFT,
 
         KC_TRNS, KC_TRNS, KC_TRNS,
         KC_TRNS, KC_TRNS, KC_TRNS
@@ -193,7 +207,14 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
     )
 };
 
+static bool lsft_triggered_mouse = false;
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (keycode == KC_LSFT && !record->event.pressed && lsft_triggered_mouse) {
+        lsft_triggered_mouse = false;
+        layer_off(_MOUSE);
+    }
+
     if (record->event.pressed) {
         switch (keycode) {
             case SYM_GRV:
@@ -265,8 +286,23 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 }
 
 // Automatic Tri-layer activation: Lower (_NUM) + Raise (_VIM_NAV) => _ADJUST
+// Also activates _MOUSE if Left Shift was held before entering _VIM_NAV
 layer_state_t layer_state_set_user(layer_state_t state) {
-    return update_tri_layer_state(state, _NUM, _VIM_NAV, _ADJUST);
+    state = update_tri_layer_state(state, _NUM, _VIM_NAV, _ADJUST);
+
+    if (layer_state_cmp(state, _VIM_NAV) && !layer_state_cmp(state, _ADJUST)) {
+        if ((get_mods() & MOD_BIT(KC_LSFT)) && !lsft_triggered_mouse) {
+            del_mods(MOD_BIT(KC_LSFT));
+            send_keyboard_report();
+            lsft_triggered_mouse = true;
+            state |= LAYER_MASK_MOUSE;
+        }
+    } else if (lsft_triggered_mouse) {
+        lsft_triggered_mouse = false;
+        state &= ~LAYER_MASK_MOUSE;
+    }
+
+    return state;
 }
 
 #ifdef OLED_ENABLE
@@ -278,51 +314,75 @@ oled_rotation_t oled_init_user(oled_rotation_t rotation) {
 }
 
 static void render_status(void) {
-    oled_write_P(PSTR("NYVERUNE\n"), false);
-    oled_write_P(PSTR("LATAM VIM\n"), false);
+    oled_set_cursor(0, 0);
+    oled_write_P(PSTR("NYVERUNE            \n"), false);
 
     uint8_t layer = get_highest_layer(layer_state);
     switch (layer) {
         case _BASE:
-            oled_write_P(PSTR("LYR: BASE\n"), false);
+            oled_write_P(PSTR("LYR: BASE           \n"), false);
             break;
         case _VIM_NAV:
-            oled_write_P(PSTR("LYR: VIM-NAV\n"), false);
+            oled_write_P(PSTR("LYR: VIM-NAV        \n"), false);
             break;
         case _VIM_CODE:
-            oled_write_P(PSTR("LYR: VIM-LSP\n"), false);
+            oled_write_P(PSTR("LYR: VIM-LSP        \n"), false);
+            break;
+        case _MOUSE:
+            oled_write_P(PSTR("LYR: MOUSE          \n"), false);
             break;
         case _NUM:
-            oled_write_P(PSTR("LYR: NUM\n"), false);
+            oled_write_P(PSTR("LYR: NUM            \n"), false);
             break;
         case _SYM:
-            oled_write_P(PSTR("LYR: SYM\n"), false);
+            oled_write_P(PSTR("LYR: SYM            \n"), false);
             break;
         case _ADJUST:
-            oled_write_P(PSTR("LYR: ADJUST\n"), true);
+            oled_write_P(PSTR("LYR: ADJUST         \n"), true);
             break;
         default:
-            oled_write_P(PSTR("LYR: OTHER\n"), false);
+            oled_write_P(PSTR("LYR: OTHER          \n"), false);
             break;
     }
+
+#ifdef WPM_ENABLE
+    uint8_t wpm = get_current_wpm();
+    oled_write_P(PSTR("WPM: "), false);
+    oled_write(get_u8_str(wpm, '0'), false);
+    oled_write_P(PSTR("            \n"), false);
+#else
+    oled_write_P(PSTR("                    \n"), false);
+#endif
 
     if (layer == _ADJUST) {
 #if defined(RGB_MATRIX_ENABLE)
         RGB rgb = hsv_to_rgb(rgb_matrix_config.hsv);
         char clr_buf[22];
-        snprintf(clr_buf, sizeof(clr_buf), "RGB:#%02X%02X%02X H%u\n", rgb.r, rgb.g, rgb.b, (unsigned)rgb_matrix_config.hsv.h);
+        snprintf(clr_buf, sizeof(clr_buf), "RGB:#%02X%02X%02X H%-3u   ", rgb.r, rgb.g, rgb.b, (unsigned)rgb_matrix_config.hsv.h);
         oled_write(clr_buf, false);
 #elif defined(RGBLIGHT_ENABLE)
         HSV hsv = { rgblight_get_hue(), rgblight_get_sat(), rgblight_get_val() };
         RGB rgb = hsv_to_rgb(hsv);
         char clr_buf[22];
-        snprintf(clr_buf, sizeof(clr_buf), "RGB:#%02X%02X%02X H%u\n", rgb.r, rgb.g, rgb.b, (unsigned)hsv.h);
+        snprintf(clr_buf, sizeof(clr_buf), "RGB:#%02X%02X%02X H%-3u   ", rgb.r, rgb.g, rgb.b, (unsigned)hsv.h);
         oled_write(clr_buf, false);
 #else
-        oled_write_P(PSTR("                    \n"), false);
+        oled_write_P(PSTR("                    "), false);
 #endif
     } else {
-        oled_write_P(PSTR("                    \n"), false);
+#ifdef WPM_ENABLE
+        char bar[21];
+        uint8_t filled = (wpm >= 120) ? 18 : (uint8_t)((uint16_t)wpm * 18 / 120);
+        bar[0] = '[';
+        for (uint8_t i = 0; i < 18; i++) {
+            bar[i + 1] = (i < filled) ? '=' : '.';
+        }
+        bar[19] = ']';
+        bar[20] = '\0';
+        oled_write(bar, false);
+#else
+        oled_write_P(PSTR("                    "), false);
+#endif
     }
 }
 

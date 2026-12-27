@@ -1,12 +1,41 @@
-# Neovim Profile — Layout & Keymap Documentation
+# Nyverune Corne Layout — Layout & Keymap Documentation
 
-> Specialized layout optimized for Neovim modal editing, window navigation, buffer management and LSP integration while preserving Spanish QWERTY typing.
+> Single streamlined Latin American Spanish QWERTY layout optimized for Neovim modal editing, LSP, symbols via right-thumb chord, mouse keys, and RGB controls.
 
 ## Architecture Overview
 
-- **Base Typology:** Spanish QWERTY (native `Ñ`, accents and dead keys).
+- **Base Typology:** Latin American Spanish QWERTY (native `Ñ`, accents, and literal `~`, `` ` ``, `^`).
 - **Physical Matrix:** Corne split (3x6+3, 42 keys total).
-- **Active Layers in this Profile:** 6 layers.
+- **Active Layers:** 7 layers (`BASE`, `VIM_NAV`, `VIM_CODE`, `MOUSE`, `SYM`, `NUM`, `ADJUST`).
+- **OLED Display:** Left half shows `NYVERUNE`, active layer, live `WPM` counter, and speed bar (or live RGB hex code on `ADJUST`). Right half renders the custom Nyverune pixel-art logo.
+
+## Layer Activation Guide
+
+| Layer | How to Activate | Details |
+|---|---|---|
+| **BASE (L0)** | `Default active layer` | Left home outer = Tap Esc / Hold Left Ctrl (260ms). Right inner thumb = Tap Enter / Hold Right Ctrl (260ms). Right outer thumb = Left Alt. |
+| **NUM (L3)** | `Hold Left Center Thumb (LT1)` | Left hand F1-F12 + Print Screen (NUM + C). Right hand Numpad 0-9 + operators. Left Alt stays transparent for Alt+F4 and Alt+1..9. |
+| **VIM_NAV (L4)** | `Hold Right Center Thumb (RT1)` | HJKL arrows, Home/PgDn/PgUp/End, splits, buffers, Ctrl shortcuts, and Delete (Supr) on VIM_NAV + Bksp. |
+| **VIM_CODE (L5)** | `Hold VIM_NAV (RT1) + Super (LT0)` | LSP shortcuts: gd (def), gr (refs), [d / ]d (diagnostics), K (hover), <spc>ca (code action), <spc>rn (rename). |
+| **MOUSE (L6)** | `Hold VIM_NAV (RT1) + Left Shift (L20) (in either order)` | HJKL moves mouse cursor, Y/U/I/O scrolls, F/Space left-clicks, D/Enter right-clicks, S middle-clicks, W/E/R sets speed (Slow/Med/Fast). |
+| **SYM (L2)** | `Press VIM_NAV (RT1) + Left Alt (RT2) together with right thumb` | 80ms thumb-chord window (or hold VIM_NAV then press Alt). Full Latin American Spanish symbols including literal ~, `, ^ and '. |
+| **ADJUST (L7)** | `Hold NUM (LT1) + VIM_NAV (RT1) together` | Tri-layer for Bootloader (QK_BOOT), EEPROM clear, RGB Matrix controls (effect, hue, sat, brightness), NKRO, media, and screen brightness. |
+
+## Combos (Chords)
+
+Press both keys simultaneously within the combo window (`35 ms` for alpha pairs, `80 ms` for the right-thumb Symbols chord):
+
+| Keys | Output | Window | Purpose |
+|---|---|---|---|
+| `Q + W` | `Esc` | `35 ms` | Left-hand quick Escape |
+| `J + K` | `Esc` | `35 ms` | Classic Vim right-hand Escape |
+| `X + C` | `[` | `35 ms` | Left bracket (bottom-left outer pair) |
+| `, + .` | `]` | `35 ms` | Right bracket (bottom-right outer pair, mirror of X + C) |
+| `C + V` | `(` | `35 ms` | Left parenthesis (bottom-left inner pair) |
+| `M + ,` | `)` | `35 ms` | Right parenthesis (bottom-right inner pair, mirror of C + V) |
+| `D + F` | `{` | `35 ms` | Left curly brace (home-left) |
+| `H + J` | `}` | `35 ms` | Right curly brace (home-right) |
+| `VIM_NAV + Left Alt` | `MO(_SYM)` | `80 ms` | Right-thumb 2-key chord to hold Symbols layer without sending Alt |
 
 ---
 
@@ -86,7 +115,7 @@
 | R02 | Right | Top Row | `KC_PGUP` | PGUP |
 | R03 | Right | Top Row | `KC_END` | END |
 | R04 | Right | Top Row | `VIM_SAVE` | Save Buffer (:w<CR>) |
-| R05 | Right | Top Row | `KC_BSPC` | Backspace (⌫) |
+| R05 | Right | Top Row | `KC_DEL` | Delete (Supr) |
 | L10 | Left | Home Row | `KC_ESC` | Escape (Esc) |
 | L11 | Left | Home Row | `LCTL(KC_A)` | Ctrl + A |
 | L12 | Left | Home Row | `VIM_HSPLIT` | Horizontal Split (<C-w>s) |
@@ -99,7 +128,7 @@
 | R13 | Right | Home Row | `KC_RGHT` | RGHT |
 | R14 | Right | Home Row | `KC_COLN` | : (Colon) |
 | R15 | Right | Home Row | `KC_ENT` | Enter (⏎) |
-| L20 | Left | Bottom Row | `KC_LSFT` | Left Shift |
+| L20 | Left | Bottom Row | `MO(6)` | Momentary Layer Mouse |
 | L21 | Left | Bottom Row | `LCTL(KC_Z)` | Ctrl + Z |
 | L22 | Left | Bottom Row | `LCTL(KC_X)` | Ctrl + X |
 | L23 | Left | Bottom Row | `LCTL(KC_C)` | Ctrl + C |
@@ -170,6 +199,61 @@
 | LT1 | Left | Thumb (Center Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | LT2 | Left | Thumb (Inner Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | RT0 | Right | Thumb (Inner Thumb) | `KC_TRNS` | ▽ (Transparent) |
+| RT1 | Right | Thumb (Center Thumb) | `KC_TRNS` | ▽ (Transparent) |
+| RT2 | Right | Thumb (Outer Thumb) | `KC_TRNS` | ▽ (Transparent) |
+
+---
+
+## Layer 6: MOUSE — Mouse Cursor, Clicks & Scroll
+
+*Triggered by Vim Nav + Left Shift (in either order). HJKL moves cursor, Y/U/I/O scrolls, F/Space left-clicks and D/Enter right-clicks.*
+
+![Diagram](../diagrams/neovim/layer_6_mouse.svg)
+
+### Key Mapping Matrix
+
+| Position | Hand | Row | QMK Keycode | Primary Function |
+|---|---|---|---|---|
+| L00 | Left | Top Row | `KC_TAB` | Tab (⇥) |
+| L01 | Left | Top Row | `KC_NO` | · (No Key) |
+| L02 | Left | Top Row | `MS_ACL0` | Mouse Speed Slow (Precision) |
+| L03 | Left | Top Row | `MS_ACL1` | Mouse Speed Medium |
+| L04 | Left | Top Row | `MS_ACL2` | Mouse Speed Fast |
+| L05 | Left | Top Row | `KC_NO` | · (No Key) |
+| R00 | Right | Top Row | `MS_WHLL` | Mouse Wheel Left |
+| R01 | Right | Top Row | `MS_WHLD` | Mouse Wheel Down |
+| R02 | Right | Top Row | `MS_WHLU` | Mouse Wheel Up |
+| R03 | Right | Top Row | `MS_WHLR` | Mouse Wheel Right |
+| R04 | Right | Top Row | `KC_NO` | · (No Key) |
+| R05 | Right | Top Row | `KC_DEL` | Delete (Supr) |
+| L10 | Left | Home Row | `KC_ESC` | Escape (Esc) |
+| L11 | Left | Home Row | `KC_NO` | · (No Key) |
+| L12 | Left | Home Row | `MS_BTN3` | Mouse Middle Click |
+| L13 | Left | Home Row | `MS_BTN2` | Mouse Right Click |
+| L14 | Left | Home Row | `MS_BTN1` | Mouse Left Click |
+| L15 | Left | Home Row | `KC_NO` | · (No Key) |
+| R10 | Right | Home Row | `MS_LEFT` | Mouse Cursor Left |
+| R11 | Right | Home Row | `MS_DOWN` | Mouse Cursor Down |
+| R12 | Right | Home Row | `MS_UP` | Mouse Cursor Up |
+| R13 | Right | Home Row | `MS_RGHT` | Mouse Cursor Right |
+| R14 | Right | Home Row | `KC_NO` | · (No Key) |
+| R15 | Right | Home Row | `MS_BTN1` | Mouse Left Click |
+| L20 | Left | Bottom Row | `KC_TRNS` | ▽ (Transparent) |
+| L21 | Left | Bottom Row | `KC_NO` | · (No Key) |
+| L22 | Left | Bottom Row | `KC_NO` | · (No Key) |
+| L23 | Left | Bottom Row | `KC_NO` | · (No Key) |
+| L24 | Left | Bottom Row | `KC_NO` | · (No Key) |
+| L25 | Left | Bottom Row | `KC_NO` | · (No Key) |
+| R20 | Right | Bottom Row | `KC_NO` | · (No Key) |
+| R21 | Right | Bottom Row | `KC_NO` | · (No Key) |
+| R22 | Right | Bottom Row | `KC_NO` | · (No Key) |
+| R23 | Right | Bottom Row | `KC_NO` | · (No Key) |
+| R24 | Right | Bottom Row | `KC_NO` | · (No Key) |
+| R25 | Right | Bottom Row | `KC_RSFT` | Right Shift |
+| LT0 | Left | Thumb (Outer Thumb) | `KC_TRNS` | ▽ (Transparent) |
+| LT1 | Left | Thumb (Center Thumb) | `KC_TRNS` | ▽ (Transparent) |
+| LT2 | Left | Thumb (Inner Thumb) | `MS_BTN1` | Mouse Left Click |
+| RT0 | Right | Thumb (Inner Thumb) | `MS_BTN2` | Mouse Right Click |
 | RT1 | Right | Thumb (Center Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | RT2 | Right | Thumb (Outer Thumb) | `KC_TRNS` | ▽ (Transparent) |
 
@@ -267,7 +351,7 @@
 | L20 | Left | Bottom Row | `KC_LSFT` | Left Shift |
 | L21 | Left | Bottom Row | `KC_F11` | F11 |
 | L22 | Left | Bottom Row | `KC_F12` | F12 |
-| L23 | Left | Bottom Row | `KC_NO` | · (No Key) |
+| L23 | Left | Bottom Row | `KC_PSCR` | Print Screen (Screenshot) |
 | L24 | Left | Bottom Row | `KC_NO` | · (No Key) |
 | L25 | Left | Bottom Row | `KC_NO` | · (No Key) |
 | R20 | Right | Bottom Row | `ES_0` | 0 |

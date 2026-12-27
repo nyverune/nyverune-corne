@@ -19,7 +19,6 @@ enum combos {
     CB_HJ_RCBR,     // H + J -> } (Home-right inner pair)
     CB_CV_LPRN,     // C + V -> ( (Bottom-left inner pair)
     CB_MC_RPRN,     // M + , -> ) (Bottom-right inner pair, mirror of C + V)
-    CB_DEL,         // P + Backspace -> Delete
     CB_THUMB_SYM    // VIM_NAV + Left Alt (Right thumb chord) -> Symbols layer
 };
 
@@ -31,7 +30,6 @@ const uint16_t PROGMEM df_combo[]        = {ES_D, ES_F, COMBO_END};
 const uint16_t PROGMEM hj_combo[]        = {ES_H, ES_J, COMBO_END};
 const uint16_t PROGMEM cv_combo[]        = {ES_C, ES_V, COMBO_END};
 const uint16_t PROGMEM mc_combo[]        = {ES_M, ES_COMM, COMBO_END};
-const uint16_t PROGMEM del_combo[]       = {ES_P, KC_BSPC, COMBO_END};
 const uint16_t PROGMEM thumb_sym_combo[] = {MO(_VIM_NAV), KC_LALT, COMBO_END};
 
 combo_t key_combos[] = {
@@ -43,7 +41,6 @@ combo_t key_combos[] = {
     [CB_HJ_RCBR]   = COMBO(hj_combo, ES_RCBR),
     [CB_CV_LPRN]   = COMBO(cv_combo, ES_LPRN),
     [CB_MC_RPRN]   = COMBO(mc_combo, ES_RPRN),
-    [CB_DEL]       = COMBO(del_combo, KC_DEL),
     [CB_THUMB_SYM] = COMBO(thumb_sym_combo, MO(_SYM))
 };
 

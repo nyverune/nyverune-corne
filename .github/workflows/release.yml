@@ -81,10 +81,12 @@ jobs:
             ### Highlights & Features:
             * Single streamlined configuration (removed Everyday profile and unused multi-profile switching).
             * Right outer thumb is now standard **Left Alt (`KC_LALT`)**; pressing **Vim Nav + Left Alt** together with the right thumb activates the **Symbols (`_SYM`)** layer.
-            * Reworked combos with tight **35ms** timing (`X+C -> [`, `,+. -> ]`, `C+V -> (`, `M+, -> )`, `D+F -> {`, `H+J -> }`, `Q+W / J+K -> Esc`, `P+Bksp -> Del`) to eliminate accidental triggers while typing fast (such as `re`/`er` and `ui`).
+            * Dedicated **Delete (`Supr`)** on `VIM_NAV + Bksp` and **Print Screen (`PrtSc`)** on `NUM + C` (next to `F12`).
+            * Built-in **Mouse Keys layer (`_MOUSE`)**: hold **Vim Nav + Left Shift** (in either order) to move the mouse with `H/J/K/L`, scroll with `Y/U/I/O`, left-click with `F`/`Space`, and right-click with `D`/`Enter`.
+            * Reworked combos with tight **35ms** timing (`X+C -> [`, `,+. -> ]`, `C+V -> (`, `M+, -> )`, `D+F -> {`, `H+J -> }`, `Q+W / J+K -> Esc`) to eliminate accidental triggers while typing fast (such as `re`/`er` and `ui`).
             * Fixed literal tilde (`~`) emission on Latin American Spanish layout (no longer appends a trailing space).
             * Complete native Latin American Spanish symbols (`!"$%&/()=¬^`´+-~*<>_:;¡¿?@#{}\[]`) and RGB Matrix controls on `ADJUST`.
-            * Custom OLED display: Pixel-art Nyverune Corne logo on the right half, real-time layer & RGB telemetry on the left half.
+            * Custom OLED display: Pixel-art Nyverune Corne logo on the right half; active layer, real-time WPM counter with speed bar, and live RGB color hex on `ADJUST` on the left half.
           files: |
             crkbd_rev1_nyverune_rp2040.uf2
             crkbd_rev1_nyverune_atmega32u4.hex
