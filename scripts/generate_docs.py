@@ -24,6 +24,7 @@ def friendly_label(key_code: str) -> str:
         "LSFT": "Left Shift",
         "RSFT": "Right Shift",
         "LGUI": "Super / Windows (◆)",
+        "LALT": "Left Alt (Chord with VimNav -> Sym)",
         "RALT": "AltGr (ISO)",
         "NTIL": "Ñ (Spanish)",
         "ACUT": "´ ¨ (Acute / Diaeresis)",
@@ -56,6 +57,7 @@ def friendly_label(key_code: str) -> str:
         "BSLS": "\\ (Backslash)",
         "TILD": "~ (Tilde)",
         "EURO": "€ (Euro)",
+        "AT": "@ (At)",
         "ATSN": "@ (At)",
         "COLN": ": (Colon)",
         "SCLN": "; (Semicolon)",
@@ -99,9 +101,8 @@ def friendly_label(key_code: str) -> str:
         "RM_SATD": "RGB Saturation Down",
         "RM_VALU": "RGB Brightness Up",
         "RM_VALD": "RGB Brightness Down",
-        "PRF_EVR": "Switch to Everyday Profile",
         "PRF_NVM": "Switch to Neovim Profile",
-        "PRF_TOGG": "Toggle Everyday / Neovim Profile",
+        "PRF_TOGG": "Toggle Active Profile",
         "SYM_CIRC": "^ (Literal Caret)",
         "SYM_GRV": "` (Literal Backtick)",
         "SYM_TILD": "~ (Literal Tilde)",
@@ -192,7 +193,7 @@ def generate_layout_doc(profile: str, data: dict) -> str:
 
 def main():
     print("[*] Generating automated layout documentation...")
-    profiles = ["everyday", "neovim"]
+    profiles = ["neovim"]
 
     for profile in profiles:
         layout_path = ROOT_DIR / "layouts" / profile / "layout.json"

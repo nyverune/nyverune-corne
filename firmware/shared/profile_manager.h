@@ -7,19 +7,16 @@
 #ifdef RAW_ENABLE
 #include "raw_hid.h"
 
-static uint8_t current_active_profile = PROFILE_EVERYDAY;
+static uint8_t current_active_profile = PROFILE_NEOVIM;
 
 inline uint8_t get_nyverune_profile(void) {
     return current_active_profile;
 }
 
 inline void set_nyverune_profile(uint8_t profile) {
-    current_active_profile = (profile == PROFILE_NEOVIM) ? PROFILE_NEOVIM : PROFILE_EVERYDAY;
-    if (current_active_profile == PROFILE_NEOVIM) {
-        default_layer_set(LAYER_MASK_BASE);
-    } else {
-        default_layer_set(LAYER_MASK_BASE);
-    }
+    (void)profile;
+    current_active_profile = PROFILE_NEOVIM;
+    default_layer_set(LAYER_MASK_BASE);
 }
 
 void raw_hid_receive(uint8_t *data, uint8_t length) {

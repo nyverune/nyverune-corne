@@ -2,7 +2,7 @@
 # Interactive Rofi / Wofi menu for Nyverune Corne profile switching
 # Styled to match Nyverune Palette
 
-OPTIONS="1. Everyday Profile (General typing, navigation, clipboard)\n2. Neovim Profile (HJKL, splits, buffer & LSP shortcuts)"
+OPTIONS="1. Neovim Profile (HJKL, splits, buffer & LSP shortcuts)"
 
 CHOICE=$(echo -e "$OPTIONS" | rofi -dmenu -p "Nyverune Corne Profile" -theme-str '
   window { background-color: #100D16; border: 2px solid #7E22CE; border-radius: 12px; width: 550px; }
@@ -14,9 +14,6 @@ CHOICE=$(echo -e "$OPTIONS" | rofi -dmenu -p "Nyverune Corne Profile" -theme-str
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 case "$CHOICE" in
-    *"Everyday"*)
-        python3 "${SCRIPT_DIR}/nyverune_switch.py" set everyday
-        ;;
     *"Neovim"*)
         python3 "${SCRIPT_DIR}/nyverune_switch.py" set neovim
         ;;

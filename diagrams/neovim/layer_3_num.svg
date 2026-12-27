@@ -108,8 +108,7 @@
     <text x="515.0" y="242.0" font-size="14" fill="#443b54" class="key-main">▽</text>
     <rect x="554" y="212" width="62" height="60" rx="9" ry="9" fill="#130f1b" stroke="#1c1626" stroke-width="1.6" filter="url(#keyGlow)" />
     <text x="585.0" y="242.0" font-size="14" fill="#443b54" class="key-main">▽</text>
-    <rect x="624" y="212" width="62" height="60" rx="9" ry="9" fill="#21182B" stroke="#FF5CB8" stroke-width="1.6" filter="url(#keyGlow)" />
-    <text x="655.0" y="234.0" font-size="14" fill="#FF5CB8" class="key-main">SYM</text>
-    <text x="655.0" y="252.0" fill="#FF5CB8" class="key-sub">HOLD</text>
+    <rect x="624" y="212" width="62" height="60" rx="9" ry="9" fill="#130f1b" stroke="#1c1626" stroke-width="1.6" filter="url(#keyGlow)" />
+    <text x="655.0" y="242.0" font-size="14" fill="#443b54" class="key-main">▽</text>
   </g>
 </svg>

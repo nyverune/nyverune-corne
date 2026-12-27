@@ -12,7 +12,7 @@
 
 ## Layer 0: BASE — Spanish QWERTY Primary
 
-*Shared primary alphanumeric layer identical to Everyday profile.*
+*Latin American Spanish QWERTY primary layer. Press Vim Nav + Left Alt together with right thumb for Symbols.*
 
 ![Diagram](../diagrams/neovim/layer_0_base.svg)
 
@@ -61,7 +61,7 @@
 | LT2 | Left | Thumb (Inner Thumb) | `KC_SPC` | Space (␣) |
 | RT0 | Right | Thumb (Inner Thumb) | `RCTL_T(KC_ENT)` | RCTL_T(ENT) |
 | RT1 | Right | Thumb (Center Thumb) | `MO(4)` | Momentary Layer VimNav |
-| RT2 | Right | Thumb (Outer Thumb) | `LT(2,KC_RALT)` | LT(2,RALT) |
+| RT2 | Right | Thumb (Outer Thumb) | `KC_LALT` | Left Alt (Chord with VimNav -> Sym) |
 
 ---
 
@@ -116,7 +116,7 @@
 | LT2 | Left | Thumb (Inner Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | RT0 | Right | Thumb (Inner Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | RT1 | Right | Thumb (Center Thumb) | `KC_TRNS` | ▽ (Transparent) |
-| RT2 | Right | Thumb (Outer Thumb) | `MO(5)` | Momentary Layer VimCode |
+| RT2 | Right | Thumb (Outer Thumb) | `MO(2)` | Momentary Layer Sym |
 
 ---
 
@@ -196,13 +196,13 @@
 | R02 | Right | Top Row | `ES_LPRN` | ( (Left Paren) |
 | R03 | Right | Top Row | `ES_RPRN` | ) (Right Paren) |
 | R04 | Right | Top Row | `ES_EQL` | EQL |
-| R05 | Right | Top Row | `ES_CIRC` | ^ (Caret) |
+| R05 | Right | Top Row | `SYM_CIRC` | ^ (Literal Caret) |
 | L10 | Left | Home Row | `KC_ESC` | Escape (Esc) |
 | L11 | Left | Home Row | `ES_BSLS` | \ (Backslash) |
 | L12 | Left | Home Row | `ES_PIPE` | | (Pipe) |
 | L13 | Left | Home Row | `ES_LCBR` | { (Left Brace) |
 | L14 | Left | Home Row | `ES_RCBR` | } (Right Brace) |
-| L15 | Left | Home Row | `ES_GRV` | GRV |
+| L15 | Left | Home Row | `SYM_GRV` | ` (Literal Backtick) |
 | R10 | Right | Home Row | `ES_PLUS` | + (Plus) |
 | R11 | Right | Home Row | `ES_MINS` | - (Hyphen) |
 | R12 | Right | Home Row | `ES_LBRC` | [ (Left Bracket) |
@@ -212,8 +212,8 @@
 | L20 | Left | Bottom Row | `KC_LSFT` | Left Shift |
 | L21 | Left | Bottom Row | `ES_LABK` | < (Less than) |
 | L22 | Left | Bottom Row | `ES_RABK` | > (Greater than) |
-| L23 | Left | Bottom Row | `ES_ATSN` | @ (At) |
-| L24 | Left | Bottom Row | `ES_TILD` | ~ (Tilde) |
+| L23 | Left | Bottom Row | `ES_AT` | @ (At) |
+| L24 | Left | Bottom Row | `SYM_TILD` | ~ (Literal Tilde) |
 | L25 | Left | Bottom Row | `ES_NOT` | ¬ (Logical NOT) |
 | R20 | Right | Bottom Row | `ES_UNDS` | _ (Underscore) |
 | R21 | Right | Bottom Row | `ES_COLN` | : (Colon) |
@@ -281,13 +281,13 @@
 | LT2 | Left | Thumb (Inner Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | RT0 | Right | Thumb (Inner Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | RT1 | Right | Thumb (Center Thumb) | `KC_TRNS` | ▽ (Transparent) |
-| RT2 | Right | Thumb (Outer Thumb) | `MO(2)` | Momentary Layer Sym |
+| RT2 | Right | Thumb (Outer Thumb) | `KC_TRNS` | ▽ (Transparent) |
 
 ---
 
 ## Layer 7: ADJUST — System & Hardware Control
 
-*Triggered by holding Lower + Raise thumbs together. Hardware reset, profile switching, RGB lighting, audio and media controls.*
+*Triggered by holding Lower (Num) + Raise (Vim Nav) thumbs together. Hardware reset, RGB lighting, audio and media controls.*
 
 ![Diagram](../diagrams/neovim/layer_7_adjust.svg)
 
@@ -298,7 +298,7 @@
 | L00 | Left | Top Row | `KC_TAB` | Tab (⇥) |
 | L01 | Left | Top Row | `QK_BOOT` | Bootloader Jump |
 | L02 | Left | Top Row | `RM_TOGG` | RGB Matrix Toggle |
-| L03 | Left | Top Row | `PRF_EVR` | Switch to Everyday Profile |
+| L03 | Left | Top Row | `KC_NO` | · (No Key) |
 | L04 | Left | Top Row | `RM_NEXT` | Next RGB Matrix Effect |
 | L05 | Left | Top Row | `RM_PREV` | Previous RGB Matrix Effect |
 | R00 | Right | Top Row | `RM_HUEU` | RGB Hue Up (Cycle Color) |
@@ -310,7 +310,7 @@
 | L10 | Left | Home Row | `KC_ESC` | Escape (Esc) |
 | L11 | Left | Home Row | `EE_CLR` | Clear EEPROM |
 | L12 | Left | Home Row | `KC_NO` | · (No Key) |
-| L13 | Left | Home Row | `PRF_TOGG` | Toggle Everyday / Neovim Profile |
+| L13 | Left | Home Row | `KC_NO` | · (No Key) |
 | L14 | Left | Home Row | `KC_NO` | · (No Key) |
 | L15 | Left | Home Row | `KC_NO` | · (No Key) |
 | R10 | Right | Home Row | `RM_VALD` | RGB Brightness Down |
@@ -325,7 +325,7 @@
 | L23 | Left | Bottom Row | `KC_NO` | · (No Key) |
 | L24 | Left | Bottom Row | `KC_NO` | · (No Key) |
 | L25 | Left | Bottom Row | `KC_NO` | · (No Key) |
-| R20 | Right | Bottom Row | `PRF_NVM` | Switch to Neovim Profile |
+| R20 | Right | Bottom Row | `KC_NO` | · (No Key) |
 | R21 | Right | Bottom Row | `NK_TOGG` | Toggle NKRO |
 | R22 | Right | Bottom Row | `KC_MUTE` | Mute Audio |
 | R23 | Right | Bottom Row | `KC_BRID` | Brightness Down |
@@ -336,6 +336,6 @@
 | LT2 | Left | Thumb (Inner Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | RT0 | Right | Thumb (Inner Thumb) | `KC_TRNS` | ▽ (Transparent) |
 | RT1 | Right | Thumb (Center Thumb) | `KC_TRNS` | ▽ (Transparent) |
-| RT2 | Right | Thumb (Outer Thumb) | `PRF_TOGG` | Toggle Everyday / Neovim Profile |
+| RT2 | Right | Thumb (Outer Thumb) | `KC_TRNS` | ▽ (Transparent) |
 
 ---

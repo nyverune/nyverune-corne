@@ -29,8 +29,7 @@ def main():
     while True:
         try:
             title = get_foreground_window_title()
-            is_nvim = any(k in title.lower() for k in ("nvim", "neovim", "vim"))
-            profile = "Neovim" if is_nvim else "Everyday"
+            profile = "Neovim"
 
             if profile != last_profile:
                 print(f"  [➔] Window: '{title[:45]}' -> Profile: {profile}")

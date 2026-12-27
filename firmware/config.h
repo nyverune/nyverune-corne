@@ -14,9 +14,10 @@
 #define PERMISSIVE_HOLD
 #define HOLD_ON_OTHER_KEY_PRESS
 
-// Combo configuration - relaxed timing for comfortable simultaneous chording
+// Combo configuration - tight timing for alphas, per-combo override for thumb chords
 #define COMBO_COUNT 16
-#define COMBO_TERM 75
+#define COMBO_TERM 35
+#define COMBO_TERM_PER_COMBO
 
 // Tap-Dance configuration
 #define TAPPING_TERM_PER_KEY

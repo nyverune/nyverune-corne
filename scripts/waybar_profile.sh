@@ -2,16 +2,10 @@
 # Waybar custom module output script for Nyverune Corne profile
 # Outputs JSON consumed by Waybar
 
-PROFILE=$(python3 "$(dirname "$0")/nyverune_switch.py" get 2>/dev/null || echo "Everyday")
+PROFILE=$(python3 "$(dirname "$0")/nyverune_switch.py" get 2>/dev/null || echo "Neovim")
 
-if [[ "$PROFILE" =~ [Nn]eovim ]]; then
-    TEXT="󰌌 NVIM"
-    TOOLTIP="Nyverune Corne: Neovim Profile (Active)\nClick to toggle"
-    CLASS="neovim"
-else
-    TEXT="󰌌 EVRD"
-    TOOLTIP="Nyverune Corne: Everyday Profile (Active)\nClick to toggle"
-    CLASS="everyday"
-fi
+TEXT="󰌌 NVIM"
+TOOLTIP="Nyverune Corne: Neovim Profile (Active)\nClick to toggle"
+CLASS="neovim"
 
 printf '{"text": "%s", "tooltip": "%s", "class": "%s"}\n' "$TEXT" "$TOOLTIP" "$CLASS"

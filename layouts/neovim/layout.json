@@ -8,7 +8,7 @@
       "id": 0,
       "name": "BASE",
       "title": "Spanish QWERTY Primary",
-      "description": "Shared primary alphanumeric layer identical to Everyday profile.",
+      "description": "Latin American Spanish QWERTY primary layer. Press Vim Nav + Left Alt together with right thumb for Symbols.",
       "keys": [
         "KC_TAB",
         "ES_Q",
@@ -51,7 +51,7 @@
         "KC_SPC",
         "RCTL_T(KC_ENT)",
         "MO(4)",
-        "LT(2,KC_RALT)"
+        "KC_LALT"
       ]
     },
     {
@@ -101,7 +101,7 @@
         "KC_TRNS",
         "KC_TRNS",
         "KC_TRNS",
-        "MO(5)"
+        "MO(2)"
       ]
     },
     {
@@ -171,13 +171,13 @@
         "ES_LPRN",
         "ES_RPRN",
         "ES_EQL",
-        "ES_CIRC",
+        "SYM_CIRC",
         "KC_ESC",
         "ES_BSLS",
         "ES_PIPE",
         "ES_LCBR",
         "ES_RCBR",
-        "ES_GRV",
+        "SYM_GRV",
         "ES_PLUS",
         "ES_MINS",
         "ES_LBRC",
@@ -187,8 +187,8 @@
         "KC_LSFT",
         "ES_LABK",
         "ES_RABK",
-        "ES_ATSN",
-        "ES_TILD",
+        "ES_AT",
+        "SYM_TILD",
         "ES_NOT",
         "ES_UNDS",
         "ES_COLN",
@@ -251,19 +251,19 @@
         "KC_TRNS",
         "KC_TRNS",
         "KC_TRNS",
-        "MO(2)"
+        "KC_TRNS"
       ]
     },
     {
       "id": 7,
       "name": "ADJUST",
       "title": "System & Hardware Control",
-      "description": "Triggered by holding Lower + Raise thumbs together. Hardware reset, profile switching, RGB lighting, audio and media controls.",
+      "description": "Triggered by holding Lower (Num) + Raise (Vim Nav) thumbs together. Hardware reset, RGB lighting, audio and media controls.",
       "keys": [
         "KC_TAB",
         "QK_BOOT",
         "RM_TOGG",
-        "PRF_EVR",
+        "KC_NO",
         "RM_NEXT",
         "RM_PREV",
         "RM_HUEU",
@@ -275,7 +275,7 @@
         "KC_ESC",
         "EE_CLR",
         "KC_NO",
-        "PRF_TOGG",
+        "KC_NO",
         "KC_NO",
         "KC_NO",
         "RM_VALD",
@@ -290,7 +290,7 @@
         "KC_NO",
         "KC_NO",
         "KC_NO",
-        "PRF_NVM",
+        "KC_NO",
         "NK_TOGG",
         "KC_MUTE",
         "KC_BRID",
@@ -301,7 +301,7 @@
         "KC_TRNS",
         "KC_TRNS",
         "KC_TRNS",
-        "PRF_TOGG"
+        "KC_TRNS"
       ]
     }
   ]

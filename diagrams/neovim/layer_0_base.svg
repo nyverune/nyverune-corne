@@ -15,7 +15,7 @@
   <!-- Header -->
   <circle cx="36" cy="42" r="6" fill="#A855F7" />
   <text x="52" y="47" class="title">Neovim — Layer 0: BASE</text>
-  <text x="52" y="70" class="subtitle">Spanish QWERTY Primary: Shared primary alphanumeric layer identical to Everyday profile.</text>
+  <text x="52" y="70" class="subtitle">Spanish QWERTY Primary: Latin American Spanish QWERTY primary layer. Press Vim Nav + Left Alt together with right thumb for Symbols.</text>
   <g transform="translate(32, 96)">
     <rect x="0" y="0" width="62" height="60" rx="9" ry="9" fill="#181224" stroke="#2c1e40" stroke-width="1.6" filter="url(#keyGlow)" />
     <text x="31.0" y="22.0" font-size="14" fill="#F6F0FC" class="key-main">Tab</text>
@@ -113,8 +113,8 @@
     <rect x="554" y="212" width="62" height="60" rx="9" ry="9" fill="#21182B" stroke="#FF5CB8" stroke-width="1.6" filter="url(#keyGlow)" />
     <text x="585.0" y="234.0" font-size="14" fill="#FF5CB8" class="key-main">VIM</text>
     <text x="585.0" y="252.0" fill="#FF5CB8" class="key-sub">HOLD</text>
-    <rect x="624" y="212" width="62" height="60" rx="9" ry="9" fill="#21182B" stroke="#FF5CB8" stroke-width="1.6" filter="url(#keyGlow)" />
-    <text x="655.0" y="234.0" font-size="12" fill="#FF5CB8" class="key-main">RALT</text>
-    <text x="655.0" y="252.0" fill="#FF5CB8" class="key-sub">L2</text>
+    <rect x="624" y="212" width="62" height="60" rx="9" ry="9" fill="#21182B" stroke="#7E22CE" stroke-width="1.6" filter="url(#keyGlow)" />
+    <text x="655.0" y="234.0" font-size="14" fill="#A855F7" class="key-main">Alt</text>
+    <text x="655.0" y="252.0" fill="#D9C4FF" class="key-sub">⌥</text>
   </g>
 </svg>

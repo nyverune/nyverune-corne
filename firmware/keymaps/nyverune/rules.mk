@@ -1,9 +1,9 @@
-# Unified Nyverune Corne Rules
+# Nyverune Corne Rules
 BOOTMAGIC_ENABLE = yes
 COMBO_ENABLE = yes
 TAP_DANCE_ENABLE = no
 EXTRAKEY_ENABLE = yes
 OLED_ENABLE = yes
-RAW_ENABLE = yes
+RAW_ENABLE = no
 RGBLIGHT_ENABLE = no
 RGB_MATRIX_ENABLE = yes

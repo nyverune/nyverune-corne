@@ -18,8 +18,7 @@ NYVERUNE_RAW_VERSION = 0x01
 CMD_GET_PROFILE      = 0x01
 CMD_SET_PROFILE      = 0x02
 
-PROFILE_EVERYDAY = 0x00
-PROFILE_NEOVIM   = 0x01
+PROFILE_NEOVIM   = 0x00
 
 def find_hidraw_device() -> str | None:
     """Finds the Raw HID device endpoint in /dev/hidraw*"""
@@ -80,10 +79,8 @@ def get_hyprland_socket2_path() -> str | None:
     return None
 
 def handle_window_change(window_identifier: str, state: dict):
-    win_lower = window_identifier.lower()
-    is_nvim = any(term in win_lower for term in ("nvim", "neovim", "vim"))
-    target_profile = PROFILE_NEOVIM if is_nvim else PROFILE_EVERYDAY
-    target_name = "Neovim" if is_nvim else "Everyday"
+    target_profile = PROFILE_NEOVIM
+    target_name = "Neovim"
 
     if target_profile != state.get("last_profile"):
         send_raw_hid_packet(CMD_SET_PROFILE, target_profile)
@@ -148,13 +145,13 @@ def daemon_loop():
 def main():
     parser = argparse.ArgumentParser(description="Nyverune Corne Profile Switcher CLI")
     parser.add_argument("action", choices=["get", "set", "toggle", "watch"], help="Action to perform")
-    parser.add_argument("profile", nargs="?", choices=["everyday", "neovim"], help="Target profile for 'set'")
+    parser.add_argument("profile", nargs="?", choices=["neovim"], help="Target profile for 'set'")
     args = parser.parse_args()
 
     if args.action == "watch":
         daemon_loop()
     elif args.action == "set":
-        p_id = PROFILE_NEOVIM if args.profile == "neovim" else PROFILE_EVERYDAY
+        p_id = PROFILE_NEOVIM
         send_raw_hid_packet(CMD_SET_PROFILE, p_id)
         notify(args.profile.capitalize())
         print(f"[✓] Profile switched to: {args.profile}")

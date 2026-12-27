@@ -152,6 +152,7 @@ def parse_key_labels(key_code: str) -> tuple[str, str]:
         "LSFT": ("Shift", "⇧"),
         "RSFT": ("Shift", "⇧"),
         "LGUI": ("Super", "◆"),
+        "LALT": ("Alt", "⌥"),
         "RALT": ("AltGr", ""),
         "NTIL": ("Ñ", ""),
         "ACUT": ("´", "¨"),
@@ -189,6 +190,7 @@ def parse_key_labels(key_code: str) -> tuple[str, str]:
         "BSLS": ("\\", ""),
         "TILD": ("~", ""),
         "EURO": ("€", ""),
+        "AT": ("@", ""),
         "ATSN": ("@", ""),
         "COLN": (":", ""),
         "SCLN": (";", ""),
@@ -241,7 +243,6 @@ def parse_key_labels(key_code: str) -> tuple[str, str]:
         "RM_SATD": ("Sat-", "Sat"),
         "RM_VALU": ("Bri+", "RGB"),
         "RM_VALD": ("Bri-", "RGB"),
-        "PRF_EVR": ("Everyday", "Profile"),
         "PRF_NVM": ("Neovim", "Profile"),
         "PRF_TOGG": ("Toggle", "Profile"),
         "SYM_CIRC": ("^", ""),
@@ -397,7 +398,7 @@ def generate_text_diagram(layer_data: dict) -> str:
 
 def main():
     print("[*] Re-generating SVG diagrams with strict XML escaping...")
-    profiles = ["everyday", "neovim"]
+    profiles = ["neovim"]
 
     for profile in profiles:
         layout_path = ROOT_DIR / "layouts" / profile / "layout.json"

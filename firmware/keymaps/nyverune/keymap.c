@@ -3,31 +3,21 @@
 #include "../../shared/spanish_aliases.h"
 #include "../../shared/shared_base.h"
 #include "../../shared/combos.h"
-#include "../../shared/raw_hid_protocol.h"
 
 #ifdef OLED_ENABLE
 #include "../../shared/oled_logo.h"
 #endif
 
-#ifdef RAW_ENABLE
-#include "raw_hid.h"
-#endif
-
 /*
- * Unified Nyverune Keymap for Corne (crkbd) 3x6+3
- * Latin American Spanish QWERTY mapping.
- * Combines Everyday and Neovim profiles into a single firmware image.
- * Dynamic switching via hardware chord (Adjust + E/N/Toggle).
+ * Nyverune Keymap for Corne (crkbd) 3x6+3
+ * Latin American Spanish QWERTY mapping with Neovim modal navigation,
+ * LSP shortcuts, right-thumb Alt + Vim-Nav Symbols chord, and RGB controls.
  */
 
 #define NYVERUNE_EECONFIG_MAGIC 0x56594E03
 
 enum custom_keycodes {
-    RAISE_NAV = SAFE_RANGE,
-    PRF_EVR,
-    PRF_NVM,
-    PRF_TOGG,
-    SYM_GRV,
+    SYM_GRV = SAFE_RANGE,
     SYM_TILD,
     SYM_CIRC,
     VIM_SAVE,
@@ -45,19 +35,7 @@ enum custom_keycodes {
     VIM_REN
 };
 
-static uint8_t current_active_profile = PROFILE_EVERYDAY;
-
-uint8_t get_nyverune_profile(void) {
-    return current_active_profile;
-}
-
-void set_nyverune_profile(uint8_t profile) {
-    current_active_profile = (profile == PROFILE_NEOVIM) ? PROFILE_NEOVIM : PROFILE_EVERYDAY;
-    eeconfig_update_user(NYVERUNE_EECONFIG_MAGIC | current_active_profile);
-}
-
 void eeconfig_init_user(void) {
-    current_active_profile = PROFILE_EVERYDAY;
 #if defined(RGB_MATRIX_ENABLE)
     rgb_matrix_enable();
     rgb_matrix_mode(RGB_MATRIX_SOLID_COLOR);
@@ -67,14 +45,13 @@ void eeconfig_init_user(void) {
     rgblight_mode(RGBLIGHT_MODE_STATIC_LIGHT);
     rgblight_sethsv(192, 235, 180);
 #endif
-    eeconfig_update_user(NYVERUNE_EECONFIG_MAGIC | current_active_profile);
+    eeconfig_update_user(NYVERUNE_EECONFIG_MAGIC);
 }
 
 void keyboard_post_init_user(void) {
     uint32_t val = eeconfig_read_user();
     if ((val & 0xFFFFFF00) != (NYVERUNE_EECONFIG_MAGIC & 0xFFFFFF00)) {
         // First boot or EEPROM upgrade: force initialize to Nyverune Brand Purple
-        current_active_profile = PROFILE_EVERYDAY;
 #if defined(RGB_MATRIX_ENABLE)
         rgb_matrix_enable();
         rgb_matrix_mode(RGB_MATRIX_SOLID_COLOR);
@@ -84,21 +61,13 @@ void keyboard_post_init_user(void) {
         rgblight_mode(RGBLIGHT_MODE_STATIC_LIGHT);
         rgblight_sethsv(192, 235, 180);
 #endif
-        eeconfig_update_user(NYVERUNE_EECONFIG_MAGIC | current_active_profile);
-    } else {
-        // Subsequent boots: restore saved profile and allow user's custom RGB settings
-        current_active_profile = (uint8_t)(val & 0xFF);
-        if (current_active_profile != PROFILE_NEOVIM && current_active_profile != PROFILE_EVERYDAY) {
-            current_active_profile = PROFILE_EVERYDAY;
-        }
+        eeconfig_update_user(NYVERUNE_EECONFIG_MAGIC);
     }
 }
 
-// Generous tapping terms for dual-role keys
+// Generous tapping terms for dual-role Control keys
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
-        case LT(_SYM, KC_RALT):
-            return 380; // Extra generous window for AltGr vs SYM
         case LCTL_T(KC_ESC):
         case RCTL_T(KC_ENT):
             return 260; // Extra generous window for Escape and Enter vs Control
@@ -107,45 +76,15 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     }
 }
 
-#ifdef RAW_ENABLE
-void raw_hid_receive(uint8_t *data, uint8_t length) {
-    if (length < 32 || data[0] != NYVERUNE_RAW_MAGIC) {
-        return;
-    }
-
-    uint8_t cmd = data[2];
-    uint8_t resp[32] = {0};
-    resp[0] = NYVERUNE_RAW_MAGIC;
-    resp[1] = NYVERUNE_RAW_VERSION;
-    resp[2] = cmd;
-
-    switch (cmd) {
-        case CMD_GET_PROFILE:
-            resp[3] = current_active_profile;
-            break;
-
-        case CMD_SET_PROFILE:
-            set_nyverune_profile(data[3]);
-            resp[3] = current_active_profile;
-            break;
-
-        case CMD_GET_STATUS:
-            resp[3] = current_active_profile;
-            resp[4] = get_highest_layer(layer_state);
-            break;
-
-        case CMD_PING:
-            resp[3] = 0x55; // Pong
-            break;
-
+// Per-combo timing: tight 35ms for alpha chords, generous 80ms for right-thumb Symbols chord
+uint16_t get_combo_term(uint16_t combo_index, combo_t *combo) {
+    switch (combo_index) {
+        case CB_THUMB_SYM:
+            return 80;
         default:
-            resp[2] = 0xFF; // Unknown command
-            break;
+            return COMBO_TERM;
     }
-
-    raw_hid_send(resp, 32);
 }
-#endif
 
 static void send_vim_cmd(const char *cmd) {
     tap_code16(ES_COLN);
@@ -179,22 +118,8 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
         /* Left Thumbs: Super, Lower (Num), Space */
         KC_LGUI, MO(_NUM), KC_SPC,
-        /* Right Thumbs: Enter (Hold: Ctrl), Dynamic Raise (Nav / Vim), AltGr (Hold: Sym) */
-        RCTL_T(KC_ENT), RAISE_NAV, LT(_SYM, KC_RALT)
-    ),
-
-    [_NAV] = LAYOUT_split_3x6_3(
-        KC_TAB,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_INS,
-        KC_PGUP, KC_HOME, KC_UP,   KC_END,   KC_DEL,  KC_BSPC,
-
-        KC_ESC,  LCTL(KC_A), LCTL(KC_S), LCTL(KC_F), KC_ENT, LCTL(KC_W),
-        KC_PGDN, KC_LEFT,    KC_DOWN,    KC_RGHT,    KC_DEL,  KC_TRNS,
-
-        KC_LSFT, LCTL(KC_Z), LCTL(KC_X), LCTL(KC_C), LCTL(KC_V), LCTL(KC_Y),
-        KC_NO,   KC_MNXT,    KC_VOLD,    KC_VOLU,    KC_MPLY,    KC_RSFT,
-
-        MO(_SYM), KC_TRNS, KC_TRNS,
-        KC_TRNS,  KC_TRNS, MO(_SYM)
+        /* Right Thumbs: Enter (Hold: Ctrl), Vim Nav, Left Alt (Chord Vim Nav + Alt => Sym) */
+        RCTL_T(KC_ENT), MO(_VIM_NAV), KC_LALT
     ),
 
     [_VIM_NAV] = LAYOUT_split_3x6_3(
@@ -208,7 +133,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         LCTL(KC_O), LCTL(KC_I), KC_NO,      KC_NO,       VIM_QUIT,    KC_RSFT,
 
         MO(_VIM_CODE), KC_TRNS, KC_TRNS,
-        KC_TRNS,       KC_TRNS, MO(_VIM_CODE)
+        KC_TRNS,       KC_TRNS, MO(_SYM)
     ),
 
     [_VIM_CODE] = LAYOUT_split_3x6_3(
@@ -250,56 +175,38 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
         ES_0,    ES_1,   ES_2,   ES_3,   ES_DOT,  KC_RSFT,
 
         KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, MO(_SYM)
+        KC_TRNS, KC_TRNS, KC_TRNS
     ),
 
     [_ADJUST] = LAYOUT_split_3x6_3(
-        KC_TAB,  QK_BOOT, RM_TOGG, PRF_EVR,  RM_NEXT,  RM_PREV,
+        KC_TAB,  QK_BOOT, RM_TOGG, KC_NO,    RM_NEXT,  RM_PREV,
         RM_HUEU, RM_HUED, RM_SATU, RM_SATD,  RM_VALU,  QK_BOOT,
 
-        KC_ESC,  EE_CLR,  KC_NO,   PRF_TOGG, KC_NO,    KC_NO,
+        KC_ESC,  EE_CLR,  KC_NO,   KC_NO,    KC_NO,    KC_NO,
         RM_VALD, KC_MPRV, KC_MNXT, KC_VOLD,  KC_VOLU,  KC_MPLY,
 
         KC_LSFT, KC_NO,   KC_NO,   KC_NO,    KC_NO,    KC_NO,
-        PRF_NVM, NK_TOGG, KC_MUTE, KC_BRID,  KC_BRIU,  KC_NO,
+        KC_NO,   NK_TOGG, KC_MUTE, KC_BRID,  KC_BRIU,  KC_NO,
 
         KC_TRNS, KC_TRNS, KC_TRNS,
-        KC_TRNS, KC_TRNS, PRF_TOGG
+        KC_TRNS, KC_TRNS, KC_TRNS
     )
 };
 
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) {
         switch (keycode) {
-            case RAISE_NAV:
-                if (current_active_profile == PROFILE_NEOVIM) {
-                    layer_on(_VIM_NAV);
-                } else {
-                    layer_on(_NAV);
-                }
-                return false;
-            case PRF_EVR:
-                set_nyverune_profile(PROFILE_EVERYDAY);
-                return false;
-            case PRF_NVM:
-                set_nyverune_profile(PROFILE_NEOVIM);
-                return false;
-            case PRF_TOGG:
-                set_nyverune_profile(current_active_profile == PROFILE_NEOVIM ? PROFILE_EVERYDAY : PROFILE_NEOVIM);
-                return false;
-
             case SYM_GRV:
-                // Emit literal backtick on Latin American layout (AltGr + } followed by Space)
+                // Emit literal backtick on Latin American layout (AltGr + } is dead_grave -> Space)
                 tap_code16(ALGR(KC_NUHS));
                 tap_code(KC_SPC);
                 return false;
             case SYM_TILD:
-                // Emit literal tilde on Latin American layout (AltGr + + followed by Space)
+                // Emit literal tilde on Latin American layout (AltGr + + is non-dead asciitilde)
                 tap_code16(ALGR(KC_RBRC));
-                tap_code(KC_SPC);
                 return false;
             case SYM_CIRC:
-                // Emit literal caret on Latin American layout (AltGr + { followed by Space)
+                // Emit literal caret on Latin American layout (AltGr + { is dead_circumflex -> Space)
                 tap_code16(ALGR(KC_QUOT));
                 tap_code(KC_SPC);
                 return false;
@@ -353,20 +260,13 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
                 tap_code(KC_N);
                 return false;
         }
-    } else {
-        if (keycode == RAISE_NAV) {
-            layer_off(_VIM_NAV);
-            layer_off(_NAV);
-            return false;
-        }
     }
     return true;
 }
 
-// Automatic Tri-layer activation: Lower (_NUM) + Dynamic Raise (_NAV / _VIM_NAV) => _ADJUST
+// Automatic Tri-layer activation: Lower (_NUM) + Raise (_VIM_NAV) => _ADJUST
 layer_state_t layer_state_set_user(layer_state_t state) {
-    uint8_t raise_layer = (current_active_profile == PROFILE_NEOVIM) ? _VIM_NAV : _NAV;
-    return update_tri_layer_state(state, _NUM, raise_layer, _ADJUST);
+    return update_tri_layer_state(state, _NUM, _VIM_NAV, _ADJUST);
 }
 
 #ifdef OLED_ENABLE
@@ -379,19 +279,12 @@ oled_rotation_t oled_init_user(oled_rotation_t rotation) {
 
 static void render_status(void) {
     oled_write_P(PSTR("NYVERUNE\n"), false);
-    if (current_active_profile == PROFILE_NEOVIM) {
-        oled_write_P(PSTR("PRF: NEOVIM\n"), false);
-    } else {
-        oled_write_P(PSTR("PRF: EVERYDAY\n"), false);
-    }
+    oled_write_P(PSTR("LATAM VIM\n"), false);
 
     uint8_t layer = get_highest_layer(layer_state);
     switch (layer) {
         case _BASE:
             oled_write_P(PSTR("LYR: BASE\n"), false);
-            break;
-        case _NAV:
-            oled_write_P(PSTR("LYR: NAV\n"), false);
             break;
         case _VIM_NAV:
             oled_write_P(PSTR("LYR: VIM-NAV\n"), false);

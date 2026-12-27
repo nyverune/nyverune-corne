@@ -18,8 +18,7 @@ enum nyverune_hid_commands {
 };
 
 enum nyverune_profile_id {
-    PROFILE_EVERYDAY = 0x00,
-    PROFILE_NEOVIM   = 0x01
+    PROFILE_NEOVIM = 0x00
 };
 
 typedef struct {

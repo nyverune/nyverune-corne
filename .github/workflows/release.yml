@@ -40,8 +40,6 @@ jobs:
         run: |
           mkdir -p /home/runner/qmk_firmware/keyboards/crkbd/keymaps
           ln -s "$GITHUB_WORKSPACE/firmware/keymaps/nyverune" /home/runner/qmk_firmware/keyboards/crkbd/keymaps/nyverune
-          ln -s "$GITHUB_WORKSPACE/firmware/keymaps/everyday" /home/runner/qmk_firmware/keyboards/crkbd/keymaps/nyverune_everyday
-          ln -s "$GITHUB_WORKSPACE/firmware/keymaps/neovim" /home/runner/qmk_firmware/keyboards/crkbd/keymaps/nyverune_neovim
 
       - name: Compile Unified Firmware for RP2040 (Pro Micro RP2040 / CE)
         run: |
@@ -72,7 +70,7 @@ jobs:
           body: |
             ## Nyverune Corne Firmware Release ${{ steps.release_tag.outputs.tag }}
             
-            Unified firmware for the **Corne (crkbd) 3x6+3** split keyboard featuring native **Latin American Spanish QWERTY** mapping and dynamic runtime switching between **Everyday** and **Neovim** profiles.
+            Single streamlined firmware for the **Corne (crkbd) 3x6+3** split keyboard featuring native **Latin American Spanish QWERTY** mapping, Neovim modal layers, right-thumb **Alt + Vim-Nav** Symbols chord, and refined zero-collision combos.
 
             ### Included Binaries:
             * **`crkbd_rev1_nyverune_rp2040.uf2`**: For **RP2040** microcontrollers (Raspberry Pi RP2 / Pro Micro RP2040 / SparkFun PM2040).
@@ -81,11 +79,12 @@ jobs:
               * *Installation:* Flash using QMK Toolbox or `avrdude`.
 
             ### Highlights & Features:
-            * Complete native Latin American Spanish symbols (`!"$%&/()=¬^`´+-~*<>_:;¡¿?@#{}\[]`).
-            * Unified single firmware image containing both **Everyday** and **Neovim** profiles.
-            * Hardware dynamic switching: Hold both center thumb keys (`ADJUST`) + `E` (Everyday), `N` (Neovim), or `D` / Outer Thumb (Toggle).
-            * Custom OLED display: Pixel-art Nyverune Corne logo on the right half, real-time profile/layer telemetry on the left half.
-            * Tuned dual-role timings: Generous tap windows for AltGr (380ms) and Control/Enter/Escape (260ms).
+            * Single streamlined configuration (removed Everyday profile and unused multi-profile switching).
+            * Right outer thumb is now standard **Left Alt (`KC_LALT`)**; pressing **Vim Nav + Left Alt** together with the right thumb activates the **Symbols (`_SYM`)** layer.
+            * Reworked combos with tight **35ms** timing (`X+C -> [`, `,+. -> ]`, `C+V -> (`, `M+, -> )`, `D+F -> {`, `H+J -> }`, `Q+W / J+K -> Esc`, `P+Bksp -> Del`) to eliminate accidental triggers while typing fast (such as `re`/`er` and `ui`).
+            * Fixed literal tilde (`~`) emission on Latin American Spanish layout (no longer appends a trailing space).
+            * Complete native Latin American Spanish symbols (`!"$%&/()=¬^`´+-~*<>_:;¡¿?@#{}\[]`) and RGB Matrix controls on `ADJUST`.
+            * Custom OLED display: Pixel-art Nyverune Corne logo on the right half, real-time layer & RGB telemetry on the left half.
           files: |
             crkbd_rev1_nyverune_rp2040.uf2
             crkbd_rev1_nyverune_atmega32u4.hex

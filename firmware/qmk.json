@@ -1,6 +1,6 @@
 {
     "keyboard": "crkbd/rev1",
-    "keymap": "nyverune_everyday",
+    "keymap": "nyverune",
     "layout": "LAYOUT_split_3x6_3",
     "features": {
         "bootmagic": true,

@@ -67,7 +67,6 @@ def main():
 
     all_passed = True
     layout_files = [
-        ROOT_DIR / "layouts" / "everyday" / "layout.json",
         ROOT_DIR / "layouts" / "neovim" / "layout.json",
     ]
 
@@ -76,8 +75,6 @@ def main():
             all_passed = False
 
     c_keymaps = [
-        ROOT_DIR / "firmware" / "keymaps" / "everyday" / "keymap.c",
-        ROOT_DIR / "firmware" / "keymaps" / "neovim" / "keymap.c",
         ROOT_DIR / "firmware" / "keymaps" / "nyverune" / "keymap.c",
     ]
 

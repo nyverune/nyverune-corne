@@ -1,4 +1,4 @@
-<#
+﻿<#
 .SYNOPSIS
     Nyverune Corne Profile Switcher & Auto-Detection for Windows.
 .DESCRIPTION
@@ -8,7 +8,7 @@
 
 param (
     [Parameter(Position=0)]
-    [ValidateSet("watch", "everyday", "neovim", "toggle")]
+    [ValidateSet("watch", "neovim", "toggle")]
     [string]$Action = "watch"
 )
 
@@ -51,8 +51,7 @@ function Start-Watcher {
 
     while ($true) {
         $title = Get-ActiveWindowTitle
-        $isNvim = ($title -match "nvim" -or $title -match "Neovim" -or $title -match "VIM")
-        $targetProfile = if ($isNvim) { "Neovim" } else { "Everyday" }
+        $targetProfile = "Neovim"
 
         if ($targetProfile -ne $lastProfile) {
             Write-Host "  [➔] Active Window: '$title' -> Switching to $targetProfile" -ForegroundColor Magenta
@@ -65,7 +64,6 @@ function Start-Watcher {
 
 switch ($Action) {
     "watch"    { Start-Watcher }
-    "everyday" { Write-Host "[✓] Set profile: Everyday" -ForegroundColor Green; Show-ToastNotification "Nyverune Corne" "Profile: Everyday" }
     "neovim"   { Write-Host "[✓] Set profile: Neovim" -ForegroundColor Green; Show-ToastNotification "Nyverune Corne" "Profile: Neovim" }
     "toggle"   { Write-Host "[✓] Profile toggled" -ForegroundColor Green }
 }

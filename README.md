@@ -17,7 +17,7 @@ The project maintains reproducible, documented, and version-controlled configura
 | Firmware            | QMK Firmware                                                |
 | Base layout         | Spanish QWERTY (native `Ñ` and punctuation)                 |
 | Primary layer       | Shared across all profiles                                  |
-| Secondary layers    | Profile-specific (Everyday, Neovim)                         |
+| Secondary layers    | Profile-specific (Neovim)                                   |
 | Visual Diagrams     | Vector SVG & ASCII generated with official Nyverune palette |
 | OLED Display        | 128x32 SSD1306 custom pixel-art Nyverune logo & keylogger   |
 | Profile Switching   | Runtime Raw HID (<1ms) & Hardware hotkey switching          |
@@ -29,15 +29,12 @@ The project maintains reproducible, documented, and version-controlled configura
 nyverune-corne/
 ├── layouts/           # Declarative JSON layout definitions per profile
 │   ├── shared/        # Shared base layer definitions
-│   ├── everyday/      # Everyday profile definitions
 │   └── neovim/        # Neovim profile definitions
-├── firmware/          # QMK source files, rules, and keymaps
+├── firmware/          # QMK source files, rules, and keymap
 │   ├── shared/        # Shared QMK headers, combos, OLED logo, and Spanish keycodes
-│   └── keymaps/       # Profile-specific QMK keymaps
-│       ├── everyday/  # Everyday keymap (keymap.c, rules.mk, config.h)
-│       └── neovim/    # Neovim keymap (keymap.c, rules.mk, config.h)
+│   └── keymaps/       # Single streamlined QMK keymap
+│       └── nyverune/  # Nyverune keymap (keymap.c, rules.mk, config.h)
 ├── diagrams/          # Generated visual layout diagrams (SVG & ASCII)
-│   ├── everyday/      # Everyday profile SVG layers
 │   └── neovim/        # Neovim profile SVG layers
 ├── docs/              # Comprehensive design, layer, and flashing documentation
 └── scripts/           # Validation, diagram, desktop daemons, and widget utilities
@@ -45,9 +42,6 @@ nyverune-corne/
 
 ## Profiles
 
-- **Everyday:** General-purpose layout for typing, navigation, numbers, symbols, and window management.
-  - [Everyday Layout Documentation](docs/everyday_layout.md)
-  - [Everyday Visual Diagrams](diagrams/everyday/README.md)
 - **Neovim:** Modal editing layout with dedicated layers for HJKL navigation, window splits, buffer management, and LSP controls.
   - [Neovim Layout Documentation](docs/neovim_layout.md)
   - [Neovim Visual Diagrams](diagrams/neovim/README.md)

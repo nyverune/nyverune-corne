@@ -10,7 +10,7 @@
 [  Tab  ] [   Q   ] [   W   ] [   E   ] [   R   ] [   T   ]    [   Y   ] [   U   ] [   I   ] [   O   ] [   P   ] [ Bksp  ]
 [  Esc  ] [   A   ] [   S   ] [   D   ] [   F   ] [   G   ]    [   H   ] [   J   ] [   K   ] [   L   ] [   Ñ   ] [   ´   ]
 [ Shift ] [   Z   ] [   X   ] [   C   ] [   V   ] [   B   ]    [   N   ] [   M   ] [   ,   ] [   .   ] [   -   ] [ Shift ]
-                              [ Super ] [  NUM  ] [ Space ]    [  Ent  ] [  VIM  ] [ RALT  ]
+                              [ Super ] [  NUM  ] [ Space ]    [  Ent  ] [  VIM  ] [  Alt  ]
 ```
 
 ## Layer 4: VIM_NAV
@@ -23,7 +23,7 @@
 [  Tab  ] [:bprev ] [  ^ U  ] [  ^ D  ] [:bnext ] [  ^ T  ]    [ Home  ] [ PgDn  ] [ PgUp  ] [  End  ] [  :w   ] [ Bksp  ]
 [  Esc  ] [  ^ A  ] [ split ] [vsplit ] [   ·   ] [  ^ W  ]    [ Left  ] [ Down  ] [  Up   ] [ Right ] [   :   ] [ Enter ]
 [ Shift ] [  ^ Z  ] [  ^ X  ] [  ^ C  ] [  ^ V  ] [  ^ Y  ]    [  ^ O  ] [  ^ I  ] [   ·   ] [   ·   ] [  :q   ] [ Shift ]
-                              [ CODE  ] [   ▽   ] [   ▽   ]    [   ▽   ] [   ▽   ] [ CODE  ]
+                              [ CODE  ] [   ▽   ] [   ▽   ]    [   ▽   ] [   ▽   ] [  SYM  ]
 ```
 
 ## Layer 5: VIM_CODE
@@ -62,7 +62,7 @@
 [  Tab  ] [  F1   ] [  F2   ] [  F3   ] [  F4   ] [  F5   ]    [   /   ] [   7   ] [   8   ] [   9   ] [   -   ] [ Bksp  ]
 [  Esc  ] [  F6   ] [  F7   ] [  F8   ] [  F9   ] [  F10  ]    [   *   ] [   4   ] [   5   ] [   6   ] [   +   ] [ Enter ]
 [ Shift ] [  F11  ] [  F12  ] [   ·   ] [   ·   ] [   ·   ]    [   0   ] [   1   ] [   2   ] [   3   ] [   .   ] [ Shift ]
-                              [   ▽   ] [   ▽   ] [   ▽   ]    [   ▽   ] [   ▽   ] [  SYM  ]
+                              [   ▽   ] [   ▽   ] [   ▽   ]    [   ▽   ] [   ▽   ] [   ▽   ]
 ```
 
 ## Layer 7: ADJUST
@@ -72,8 +72,8 @@
 ### Layer 7: ADJUST (System & Hardware Control)
 
 ```
-[  Tab  ] [ BOOT  ] [  RGB  ] [Everyday] [Effect ] [Effect ]    [ Hue+  ] [ Hue-  ] [ Sat+  ] [ Sat-  ] [ Bri+  ] [ BOOT  ]
-[  Esc  ] [ CLEAR ] [   ·   ] [Toggle ] [   ·   ] [   ·   ]    [ Bri-  ] [ Prev  ] [ Next  ] [ Vol-  ] [ Vol+  ] [ Play  ]
-[ Shift ] [   ·   ] [   ·   ] [   ·   ] [   ·   ] [   ·   ]    [Neovim ] [ NKRO  ] [ Mute  ] [ Bri-  ] [ Bri+  ] [   ·   ]
-                              [   ▽   ] [   ▽   ] [   ▽   ]    [   ▽   ] [   ▽   ] [Toggle ]
+[  Tab  ] [ BOOT  ] [  RGB  ] [   ·   ] [Effect ] [Effect ]    [ Hue+  ] [ Hue-  ] [ Sat+  ] [ Sat-  ] [ Bri+  ] [ BOOT  ]
+[  Esc  ] [ CLEAR ] [   ·   ] [   ·   ] [   ·   ] [   ·   ]    [ Bri-  ] [ Prev  ] [ Next  ] [ Vol-  ] [ Vol+  ] [ Play  ]
+[ Shift ] [   ·   ] [   ·   ] [   ·   ] [   ·   ] [   ·   ]    [   ·   ] [ NKRO  ] [ Mute  ] [ Bri-  ] [ Bri+  ] [   ·   ]
+                              [   ▽   ] [   ▽   ] [   ▽   ]    [   ▽   ] [   ▽   ] [   ▽   ]
 ```

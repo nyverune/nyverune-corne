@@ -6,7 +6,7 @@
 
 /*
  * Shared Primary Base Layer Macro for Corne 3x6+3 (42 keys)
- * Preserved across Everyday and Neovim layouts.
+ * Spanish QWERTY primary layer.
  */
 
 #define LAYOUT_NYVERUNE_BASE \
@@ -25,6 +25,6 @@
     /* Right hand bottom row */ \
     ES_N, ES_M, ES_COMM, ES_DOT, ES_MINS, KC_RSFT, \
     \
-    /* Thumb cluster: [Left GUI, Lower, Space] [Enter (Ctrl), Raise, AltGr] */ \
-    KC_LGUI, MO(_NUM), KC_SPC,   RCTL_T(KC_ENT), MO(_NAV), KC_RALT
+    /* Thumb cluster: [Left GUI, Lower (Num), Space] [Enter (Ctrl), Vim Nav, Left Alt] */ \
+    KC_LGUI, MO(_NUM), KC_SPC,   RCTL_T(KC_ENT), MO(_VIM_NAV), KC_LALT
 
