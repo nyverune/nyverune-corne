@@ -1,10 +1,23 @@
-# Nyverune Corne
+<h1 align="center">Nyverune Corne</h1>
 
 <p align="center">
-  <img src="assets/corne.png" alt="Nyverune Corne Keyboard Build" width="720" style="border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.5);" />
+  <strong>Custom QMK firmware, 7-layer Neovim &amp; LatAm Spanish layout, OLED telemetry, and vector SVG diagrams for the 42-key Corne (crkbd) split keyboard</strong>
 </p>
 
-Custom QMK firmware, layout definitions, SVG diagrams, and documentation for the **Corne (crkbd) 3x6+3 (42 keys)** split keyboard, tuned for **Latin American Spanish QWERTY**, **Neovim**, **built-in Mouse Keys**, and **RGB Matrix** control.
+<p align="center">
+  <a href="https://qmk.fm/"><img src="https://img.shields.io/badge/Firmware-QMK-C084FC?style=for-the-badge&labelColor=181224" alt="QMK Firmware" height="28" /></a>
+  <a href="firmware/keymaps/nyverune"><img src="https://img.shields.io/badge/MCU-RP2040%20%7C%20ATmega32U4-72B7FF?style=for-the-badge&labelColor=181224" alt="RP2040 / ATmega32U4" height="28" /></a>
+  <a href="https://github.com/nyverune/brand"><img src="https://raw.githubusercontent.com/nyverune/brand/main/assets/badges/styled-with-nyverune.svg" alt="Styled with Nyverune" height="28" /></a>
+  <a href="https://github.com/nyverune/brand"><img src="https://raw.githubusercontent.com/nyverune/brand/main/assets/badges/ecosystem-nyverune.svg" alt="Ecosystem: Nyverune" height="28" /></a>
+</p>
+
+<p align="center">
+  <img src="assets/corne.png" alt="Nyverune Corne Keyboard Build" width="720" />
+</p>
+
+---
+
+Custom QMK firmware, declarative JSON layout definitions, SVG diagrams, and hardware documentation for the **Corne (crkbd) 3×6+3 (42 keys)** split keyboard—tuned for **Latin American Spanish QWERTY**, [**Nyvim**](https://github.com/nyverune/nyvim) / **Neovim LSP**, **built-in Mouse Keys**, and **RGB Matrix** control.
 
 ## Technical Specifications
 
@@ -109,3 +122,23 @@ nyverune-corne/
 ├── docs/              # Full keymap reference, design decisions & flashing guide
 └── scripts/           # Validation, SVG diagram, and documentation generators
 ```
+
+---
+
+## Documentation & Automation
+
+- **Guides ([`docs/`](docs/README.md)):** [`compilation_and_flashing.md`](docs/compilation_and_flashing.md), [`neovim_layout.md`](docs/neovim_layout.md), [`design_decisions.md`](docs/design_decisions.md), [`conventions.md`](docs/conventions.md), and [`hardware_testing.md`](docs/hardware_testing.md).
+- **Generators ([`scripts/`](scripts/README.md)):** `validate_keymaps.py` (matrix & keycode integrity), `generate_diagrams.py` (Nyverune-themed SVG & ASCII layer maps), and `generate_docs.py` (Markdown layout reference).
+
+---
+
+## Nyverune Ecosystem
+
+| Repository | Role |
+| :--- | :--- |
+| [**`nyverune/brand`**](https://github.com/nyverune/brand) | Official visual identity, 14 TrueColor/ANSI tokens & UI guidelines |
+| [**`nyverune/nyvim`**](https://github.com/nyverune/nyvim) | AI-native Neovim distribution integrating `agy`, `nyscope`, `nysh`, and LazyGit |
+| [**`nyverune/dotfiles`**](https://github.com/nyverune/dotfiles) | Arch Linux + Hyprland + Quickshell Wayland desktop environment |
+| [**`nyverune/nyrui`**](https://github.com/nyverune/nyrui) | Declarative Rust TUI & dual-interface CLI framework |
+| [**`nyverune/nysh`**](https://github.com/nyverune/nysh) | SSH identity & Git repository manager built with Nyrui |
+| [**`nyverune/nyscope`**](https://github.com/nyverune/nyscope) | Lightweight source code size & hotspot analyzer built with Nyrui |
